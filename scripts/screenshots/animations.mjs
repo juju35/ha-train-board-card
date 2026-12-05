@@ -40,15 +40,15 @@ const encode = (dir, out, width) => {
 };
 
 // Steps every CSS animation of the page to `frac` of the train's cycle (the clock hand and the stars, on other
-// periods, are stepped by the same time; their cycles divide it or barely show).
+// periods, are stepped by the same time; their cycles divide it or barely show). The animations are taken from each
+// root (document, shadow roots): Element.getAnimations() leaves out those of ::before / ::after, which then kept
+// running and were caught at any phase; a root's getAnimations() includes them.
 const step = (page, seconds) =>
   page.evaluate((t) => {
-    const anims = [];
+    const anims = new Set();
     const walk = (r) => {
-      for (const el of r.querySelectorAll("*")) {
-        anims.push(...el.getAnimations());
-        if (el.shadowRoot) walk(el.shadowRoot);
-      }
+      for (const a of r.getAnimations()) anims.add(a);
+      for (const el of r.querySelectorAll("*")) if (el.shadowRoot) walk(el.shadowRoot);
     };
     walk(document);
     for (const a of anims) {
