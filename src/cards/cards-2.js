@@ -6,13 +6,11 @@ import { tbBoard, tbBoardStatus, tbColor, tbDayOf, tbIsNight, tbOpt, tbSafeColor
 import { tbCssEsc, tbInDialog, tbMorph, tbTextWidth, tbWatchOutside } from "./in-place-updates.js";
 import { TB_BANNER_STYLE, TB_BASE_STYLE, TB_DIALOG_STYLE, TB_FULL_STYLE, TB_MINI_STYLE } from "./styles.js";
 
-export let _tbUid = 0;
 
 export class TbBase extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({ mode: "open" });
-    this._uid = ++_tbUid;
     this._html = "";
     this._tab = null;
     this._popup = null;
@@ -180,6 +178,7 @@ export class TbBase extends HTMLElement {
         }
       }
     }
+    fitScene(this.shadowRoot, ".htext :is(.name, .chip, .parts span, .nt-time > *, .nt-dest, .nt-meta > *)", 0.55);
   }
 
   // The tab shown: the one picked, else the configured default, else the first one that exists.
@@ -259,7 +258,7 @@ export class TbBase extends HTMLElement {
     const cls = `banner ${tabKey === "arrivals" ? "arr" : "dep"}${tbIsNight(this._hass, c) ? " night" : ""}`;
     // The mini card's sky holds the next train: the station's name stays in the icon's tooltip.
     const title = extra.noName ? "" : `<div class="trow"><div class="name">${name}</div>${extra.pill}</div>`;
-    return `<div class="${cls}">${tbSceneSvg(this._uid)}<div class="htext${zoomed}"><div class="logo ${extra.cls}" title="${name}">${tbIcon(TB_ICONS.train)}${this._badge(board)}</div><div class="titles">${title}${
+    return `<div class="${cls}">${tbSceneSvg(tbIsNight(this._hass, c), extra.cls)}<div class="htext${zoomed}"><div class="logo ${extra.cls}" title="${name}">${tbIcon(TB_ICONS.train)}${this._badge(board)}</div><div class="titles">${title}${
       extra.banner
     }</div></div>${zoom}</div>`;
   }

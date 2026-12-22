@@ -38,8 +38,8 @@ export const TB_BASE_STYLE = `
   .iconbtn:focus-visible { outline: 2px solid var(--primary-color, #03a9f4); outline-offset: 1px; }
 `;
 
-// The banner's text, posed on the sky at its left: the scene starts at x 150 of its 320 × 78 picture, drawn to
-// the right edge at the banner's height (or less on a narrow card), so the text stops where the scene starts.
+// The banner's text, posed on the sky at its left: --tb-scene-w (at most 53 % of the card) is the width it leaves the
+// scene, which fades in after it.
 export const TB_BANNER_STYLE = `
   /* The round tinted icon (40 px, the brand badge at its bottom right), then the title and the statistics (the mini
      card: the next train), centred on the sky. */

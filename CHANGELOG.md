@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.7.0 - 2026-12-22
+
+### Features
+- The illustrated header is redrawn, day and night: a brick station with its clock tower and its glass canopy, the catenary, a departures board in the status' colour and a high-speed train.
+- The train leaves to the left, fading out before the text, on the departures; it comes in from the right and stops on the arrivals.
+- The picture fades in right of the text, whatever the length of the title and the width of the card.
+
 ## 1.6.2 - 2026-12-10
 
 ### Fixes
