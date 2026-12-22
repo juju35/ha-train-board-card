@@ -178,7 +178,7 @@ export class TbBase extends HTMLElement {
         }
       }
     }
-    fitScene(this.shadowRoot, ".htext :is(.name, .chip, .parts span, .nt-time > *, .nt-dest, .nt-meta > *)", 0.55);
+    fitScene(this.shadowRoot, ".htext :is(.name, .chip, .parts span, .nt-time > *, .nt-line > *, .nt-meta > *)", 0.55);
   }
 
   // The tab shown: the one picked, else the configured default, else the first one that exists.
