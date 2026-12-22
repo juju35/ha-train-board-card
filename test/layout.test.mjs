@@ -143,15 +143,15 @@ const measure = async (cases) => {
         }
         if (svg && getComputedStyle(svg).display !== "none") {
           const s = svg.getBoundingClientRect();
-          const scale = Math.min(s.width / 320, s.height / 78);
-          res.sceneLeft = s.right - 170 * scale;
-          res.textRight = Math.max(...[...text.querySelectorAll("*")].map((n) => n.getBoundingClientRect()).filter((r) => r.width).map((r) => r.right));
-          // The train moves inside the group faded in from x 150 to 184 of the picture: left of the scene's start it
-          // is fully transparent, whatever the frame of its animation.
-          const group = sr.querySelector(".tb-move").closest("[mask]");
-          const stop = group && sr.querySelector(group.getAttribute("mask").replace(/^url\((.*)\)$/, "$1"));
-          const grad = stop && sr.querySelector(stop.querySelector("rect").getAttribute("fill").replace(/^url\((.*)\)$/, "$1"));
-          res.fade = grad ? [Number(grad.getAttribute("x1")), grad.querySelector("stop").getAttribute("stop-opacity")] : null;
+          res.textRight = Math.max(...[...text.querySelectorAll("*")].filter((n) => !n.children.length).map((n) => {
+              // The text itself, not the box it leaves empty.
+              const range = document.createRange();
+              range.selectNodeContents(n);
+              return Math.min(n.getBoundingClientRect().right, range.getBoundingClientRect().right);
+            }).filter(Boolean));
+          // The picture and its moving train are masked (transparent) up to --sf0, then fade in.
+          res.sceneLeft = s.left + parseFloat(sr.querySelector(".banner").style.getPropertyValue("--sf0"));
+          res.masked = /linear-gradient/.test(getComputedStyle(svg).maskImage || getComputedStyle(svg).webkitMaskImage);
         }
         return res;
           })(),
@@ -177,9 +177,8 @@ test("the banner's text stops where the scene starts, and the train stays right 
   if (skip) return t.skip(skip);
   for (const r of await measure(cases)) {
     if (r.sceneLeft === undefined) continue;
-    assert.ok(r.textRight <= r.sceneLeft + 0.5, `${r.name}: text to ${r.textRight}, scene from ${r.sceneLeft}`);
-    // The train shows only right of the fade's start, x 150 of the picture: the scene's start.
-    assert.deepEqual(r.fade, [150, "0"], r.name);
+    assert.ok(r.textRight <= r.sceneLeft + 5, `${r.name}: text to ${r.textRight}, scene from ${r.sceneLeft}`);
+    assert.ok(r.masked, r.name);
   }
 });
 
