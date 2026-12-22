@@ -143,7 +143,12 @@ const measure = async (cases) => {
         }
         if (svg && getComputedStyle(svg).display !== "none") {
           const s = svg.getBoundingClientRect();
-          res.textRight = Math.max(...[...text.querySelectorAll("*")].map((n) => n.getBoundingClientRect()).filter((r) => r.width).map((r) => r.right));
+          res.textRight = Math.max(...[...text.querySelectorAll("*")].filter((n) => !n.children.length).map((n) => {
+              // The text itself, not the box it leaves empty.
+              const range = document.createRange();
+              range.selectNodeContents(n);
+              return Math.min(n.getBoundingClientRect().right, range.getBoundingClientRect().right);
+            }).filter(Boolean));
           // The picture and its moving train are masked (transparent) up to --sf0, then fade in.
           res.sceneLeft = s.left + parseFloat(sr.querySelector(".banner").style.getPropertyValue("--sf0"));
           res.masked = /linear-gradient/.test(getComputedStyle(svg).maskImage || getComputedStyle(svg).webkitMaskImage);

@@ -17,7 +17,7 @@ const mount = (tag, config, hass = fx.dbInfoscreen()) => {
   return card;
 };
 const html = (card) => card.shadowRoot.innerHTML;
-const text = (s) => s.replace(/<style>[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+const text = (s) => s.replace(/<svg class="tb-scene"[\s\S]*?<\/svg>|<style>[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 // A click on an element of the card, given its data attributes.
 const click = (card, dataset, extra = {}) => {
   for (const fn of card.shadowRoot.listeners.click)
