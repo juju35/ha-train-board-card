@@ -3,7 +3,7 @@
 // ---------------------------------------------------------------------------
 
 export const TB_BASE_STYLE = `
-  :host { --tb-accent: #2f7de1; --tb-pro: #8a5cf6; --tb-ok: var(--success-color, #43a047); --tb-warn: var(--warning-color, #ffa600);
+  :host { display: block; --tb-accent: #2f7de1; --tb-pro: #8a5cf6; --tb-ok: var(--success-color, #43a047); --tb-warn: var(--warning-color, #ffa600);
           --tb-danger: var(--error-color, #db4437); --tb-muted: var(--secondary-text-color, #727272); }
   ha-card { overflow: hidden; position: relative; container: tbcard / inline-size; }
   /* A size container has no width of its own: in a parent sized by its content the card keeps 400 px. */
