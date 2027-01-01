@@ -41,6 +41,7 @@ export default {
   integration: "Integration",
   integration_auto: "Automatisk",
   title: "Titel (valgfri, som standard stationens navn)",
+  animations: "Animationer",
   illustration: "Animeret illustration",
   illustration_theme: "Illustrationens tema",
   theme_auto: "Automatisk (følger temaet)",

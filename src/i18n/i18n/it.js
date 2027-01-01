@@ -41,6 +41,7 @@ export default {
   integration: "Integrazione",
   integration_auto: "Automatica",
   title: "Titolo (facoltativo, per impostazione predefinita il nome della stazione)",
+  animations: "Animazioni",
   illustration: "Illustrazione animata",
   illustration_theme: "Tema dell’illustrazione",
   theme_auto: "Automatico (segue il tema)",

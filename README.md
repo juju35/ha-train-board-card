@@ -276,6 +276,7 @@ entity: sensor.sncf_rennes_to_nantes_next_departure
 | `title` | both | Station name | Title of the card |
 | `brand` | both | From the integration | YAML only: the logo of the brand badge on the header icon — `deutschebahn`, `nationalrail`, `nederlandsespoorwegen`, `sncf`, `obb`, `sbb`, `trafikverket`, `trenitalia`, `sncb` or `public-transport` (see [Brand logos](#brand-logos)) |
 | `illustration` | both | `true` | The animated station header; `false` gives a classic header with a round tinted icon |
+| `animations` | both | `true` | The animations and the transitions: `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 | `illustration_theme` | both | `auto` | `auto` (follows the Home Assistant theme: night with a dark theme, day with a light theme), `day` or `night` |
 | `default_tab` | both | `departures` | Tab shown first: `departures` or `arrivals` (the mini card shows the next train of this tab) |
 | `show_departures` | both | `true` | The Departures tab |
