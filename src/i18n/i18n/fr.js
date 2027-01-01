@@ -41,6 +41,7 @@ export default {
   integration: "Intégration",
   integration_auto: "Automatique",
   title: "Titre (facultatif, nom de la gare par défaut)",
+  animations: "Animations",
   illustration: "Illustration animée",
   illustration_theme: "Thème de l’illustration",
   theme_auto: "Automatique (suit le thème)",

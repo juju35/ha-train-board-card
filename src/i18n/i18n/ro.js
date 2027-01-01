@@ -42,6 +42,7 @@ export default {
   integration: "Integrare",
   integration_auto: "Automat",
   title: "Titlu (opțional, implicit numele gării)",
+  animations: "Animații",
   illustration: "Ilustrație animată",
   illustration_theme: "Tema ilustrației",
   theme_auto: "Automat (urmează tema)",

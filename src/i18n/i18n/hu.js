@@ -41,6 +41,7 @@ export default {
   integration: "Integráció",
   integration_auto: "Automatikus",
   title: "Cím (nem kötelező, alapértelmezés szerint az állomás neve)",
+  animations: "Animációk",
   illustration: "Animált illusztráció",
   illustration_theme: "Az illusztráció témája",
   theme_auto: "Automatikus (a témát követi)",

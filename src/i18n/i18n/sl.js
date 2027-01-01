@@ -43,6 +43,7 @@ export default {
   integration: "Integracija",
   integration_auto: "Samodejno",
   title: "Naslov (neobvezno, privzeto ime postaje)",
+  animations: "Animacije",
   illustration: "Animirana ilustracija",
   illustration_theme: "Tema ilustracije",
   theme_auto: "Samodejno (sledi temi)",

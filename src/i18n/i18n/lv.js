@@ -42,6 +42,7 @@ export default {
   integration: "Integrācija",
   integration_auto: "Automātiski",
   title: "Virsraksts (neobligāts, pēc noklusējuma stacijas nosaukums)",
+  animations: "Animācijas",
   illustration: "Animēta ilustrācija",
   illustration_theme: "Ilustrācijas motīvs",
   theme_auto: "Automātiski (seko tēmai)",

@@ -41,6 +41,7 @@ export default {
   integration: "Интеграция",
   integration_auto: "Автоматично",
   title: "Заглавие (по избор, по подразбиране името на гарата)",
+  animations: "Анимации",
   illustration: "Анимирана илюстрация",
   illustration_theme: "Тема на илюстрацията",
   theme_auto: "Автоматично (следва темата)",

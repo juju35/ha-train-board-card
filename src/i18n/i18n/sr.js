@@ -42,6 +42,7 @@ export default {
   integration: "Интеграција",
   integration_auto: "Аутоматски",
   title: "Наслов (опционо, подразумевано назив станице)",
+  animations: "Анимације",
   illustration: "Анимирана илустрација",
   illustration_theme: "Тема илустрације",
   theme_auto: "Аутоматски (прати тему)",

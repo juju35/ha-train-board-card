@@ -10,6 +10,7 @@ export const tbSplitList = (v) =>
 
 export const TB_DEFAULTS = {
   illustration: true,
+  animations: true,
   illustration_theme: "auto",
   default_tab: "departures",
   show_departures: true,

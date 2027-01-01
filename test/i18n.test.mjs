@@ -39,7 +39,7 @@ test("plural forms: one for every category of the language's rules, each with {n
 });
 
 test("the translations are not left in English (outside words that are the same)", () => {
-  const same = new Set(["delay_min", "via", "integration", "operator", "messages", "show_platform", "platform", "trains_one", "trains_other"]);
+  const same = new Set(["animations", "delay_min", "via", "integration", "operator", "messages", "show_platform", "platform", "trains_one", "trains_other"]);
   for (const lang of LANGS.filter((l) => l !== "en")) {
     const t = TB_STRINGS[lang];
     const copies = Object.keys(en).filter((k) => !same.has(k) && t[k] === en[k] && en[k].length > 6);

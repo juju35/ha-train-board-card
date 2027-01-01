@@ -43,6 +43,7 @@ export default {
   integration: "Интеграция",
   integration_auto: "Автоматически",
   title: "Заголовок (необязательно, по умолчанию название станции)",
+  animations: "Анимации",
   illustration: "Анимированная иллюстрация",
   illustration_theme: "Тема иллюстрации",
   theme_auto: "Автоматически (по теме)",

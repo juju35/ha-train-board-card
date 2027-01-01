@@ -41,6 +41,7 @@ export default {
   integration: "Integration",
   integration_auto: "Automatisk",
   title: "Titel (valfri, som standard stationens namn)",
+  animations: "Animationer",
   illustration: "Animerad illustration",
   illustration_theme: "Illustrationens tema",
   theme_auto: "Automatiskt (följer temat)",

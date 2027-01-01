@@ -41,6 +41,7 @@ export default {
   integration: "Ενσωμάτωση",
   integration_auto: "Αυτόματα",
   title: "Τίτλος (προαιρετικά, προεπιλογή το όνομα του σταθμού)",
+  animations: "Κινούμενα σχέδια",
   illustration: "Κινούμενη εικονογράφηση",
   illustration_theme: "Θέμα εικονογράφησης",
   theme_auto: "Αυτόματο (ακολουθεί το θέμα)",

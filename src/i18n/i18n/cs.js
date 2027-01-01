@@ -43,6 +43,7 @@ export default {
   integration: "Integrace",
   integration_auto: "Automaticky",
   title: "Název (volitelný, výchozí je název stanice)",
+  animations: "Animace",
   illustration: "Animovaná ilustrace",
   illustration_theme: "Motiv ilustrace",
   theme_auto: "Automaticky (podle motivu)",
