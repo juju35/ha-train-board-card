@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.8.1 - 2027-01-02
+
+### Fixes
+- The brand badge of Public Transport shows the current icon of the integration.
+
 ## 1.8.0 - 2027-01-01
 
 ### Features
